@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 画中仙</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background:#f9f3ea; margin:0; font-family:'SimSun','宋体',serif; }
+        /* 统一与index.html一致的导航样式 */
+        header { background: linear-gradient(to right, #ffffff, #f9f3ea); padding: 0; box-shadow: 0 2px 15px rgba(139, 69, 19, 0.1); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(139, 69, 19, 0.1); }
+        .container-fluid { width: 100%; margin: 0; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 10px; height: 70px; }
+        .nav-left { display: flex; align-items: center; flex: 1; }
+        .logo { display: flex; align-items: center; margin-right: 40px; }
+        .logo-img { height: 45px; width: auto; border-radius: 8px; margin-right: 12px; }
+        .logo-img:hover { transform: scale(1.05); }
+        .nav-links { display: flex; list-style: none; margin: 0; padding: 0; }
+        .nav-links li { margin-right: 25px; }
+        .nav-links a { color: #000000; text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 16px; border-radius: 20px; transition: all 0.3s ease; position: relative; letter-spacing: 0.5px; }
+        .nav-links a:hover { color: #b14c3f; background-color: rgba(177, 76, 63, 0.1); }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .search-box { display: flex; align-items: center; position: relative; }
+        .search-input { padding: 8px 35px 8px 15px; border: 1px solid #d4a574; border-radius: 20px; font-size: 14px; width: 200px; outline: none; transition: all 0.3s ease; background-color: rgba(255, 255, 255, 0.9); }
+        .search-input:focus { border-color: #8e2c24; box-shadow: 0 0 5px rgba(142, 44, 36, 0.2); width: 220px; }
+        .search-btn { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #8e2c24; cursor: pointer; padding: 5px; font-size: 14px; }
+        .auth-buttons { display: flex; gap: 10px; }
+        .login-btn, .register-btn { padding: 8px 20px; border: none; border-radius: 20px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; letter-spacing: 0.5px; text-decoration: none; display: inline-block; }
+        .login-btn { background-color: transparent; color: #8e2c24; border: 1px solid #8e2c24; }
+        .login-btn:hover { background-color: #8e2c24; color: white; }
+        .register-btn { background-color: #8e2c24; color: white; }
+        .register-btn:hover { background-color: #b14c3f; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(177, 76, 63, 0.3); }
+
+        .wrap { max-width:1000px; margin: 20px auto 60px; padding: 0 20px; }
+        .cart-item { background:#fff; border-radius:10px; display:flex; gap:12px; padding:12px; margin-bottom:12px; box-shadow:0 4px 12px rgba(0,0,0,.06); }
+        .thumb { width:120px; height:90px; object-fit:cover; border-radius:8px; }
+        .info { flex:1; display:flex; flex-direction:column; gap:6px; }
+        .title { color:#000; }
+        .price { color:#8e2c24; font-weight:bold; }
+        .qty { display:flex; align-items:center; gap:8px; }
+        .btn-s { padding:6px 10px; border:none; border-radius:6px; background:#8e2c24; color:#fff; cursor:pointer; }
+        .btn-s:hover { background:#b14c3f; }
+        .row-actions { display:flex; align-items:center; gap:8px; }
+        .total { text-align:right; font-size:18px; margin-top:16px; color:#000; }
+        .actions { display:flex; justify-content:flex-end; gap:10px; margin-top:12px; }
+        .btn { padding:10px 14px; border:none; border-radius:8px; cursor:pointer; }
+        .btn.clear { background:#ccc; }
+        .btn.checkout { background:#8e2c24; color:#fff; }
+        .btn.checkout:hover { background:#b14c3f; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <nav>
+                <div class="nav-left">
+                    <div class="logo">
+                        <img src="images/logo.png" class="logo-img" alt="画中仙">
+                        <span class="logo-text">画中仙</span>
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="styles.html">汉服款式</a></li>
+                        <li><a href="#">服饰结构</a></li>
+                        <li><a href="#">个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索汉服..." class="search-input">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="login-btn">登录</a>
+                        <a href="register.html" class="register-btn">注册</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div id="cartList"></div>
+        <div class="total" id="cartTotal"></div>
+        <div class="actions">
+            <button class="btn clear" id="clearBtn">清空购物车</button>
+            <button class="btn checkout" id="checkoutBtn">去结算</button>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        const list = document.getElementById('cartList');
+        const totalEl = document.getElementById('cartTotal');
+
+        function render() {
+            const items = Cart.getCart();
+            if (items.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:#666;">购物车空空如也~</p>';
+                totalEl.textContent = '';
+                return;
+            }
+            list.innerHTML = items.map(it => `
+                <div class="cart-item" data-id="${it.id}">
+                    <img class="thumb" src="${it.image}" alt="${it.title}">
+                    <div class="info">
+                        <div class="title">${it.title}</div>
+                        <div class="price">￥${(it.price * it.qty).toFixed(2)} <span style="color:#777;font-weight:normal;">(￥${it.price.toFixed(2)} × ${it.qty})</span></div>
+                        <div class="row-actions">
+                            <div class="qty">
+                                <button class="btn-s dec">-</button>
+                                <span class="qv">${it.qty}</span>
+                                <button class="btn-s inc">+</button>
+                            </div>
+                            <button class="btn-s remove" style="background:#999;">移除</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            totalEl.textContent = '合计：￥' + Cart.getTotal().toFixed(2);
+        }
+
+        list.addEventListener('click', (e) => {
+            const item = e.target.closest('.cart-item');
+            if (!item) return;
+            const id = item.getAttribute('data-id');
+            if (e.target.classList.contains('inc')) { Cart.increment(id); }
+            if (e.target.classList.contains('dec')) { Cart.decrement(id); }
+            if (e.target.classList.contains('remove')) { Cart.removeItem(id); }
+            render();
+        });
+
+        document.getElementById('clearBtn').onclick = () => { Cart.clearCart(); render(); };
+        document.getElementById('checkoutBtn').onclick = () => {
+            if (Cart.getCart().length === 0) return alert('购物车为空');
+            alert('下单成功（示例）');
+            Cart.clearCart();
+            render();
+        };
+
+        window.addEventListener('cart:changed', render);
+        document.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+<!--
+注：这是前端演示购物车。若需要后端下单接口，我可以添加订单表、下单API。
+-->
+</html>
+
+
