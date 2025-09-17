@@ -502,7 +502,7 @@ nav {
             <nav>
                 <div class="nav-left">
                     <div class="logo">
-                        <img src="images/logo.png" alt="画中仙" class="logo-img">
+                        <img src="http://localhost:8080/img/logo.png" alt="画中仙" class="logo-img">
                         <span class="logo-text">画中仙</span>
                     </div>
                     <ul class="nav-links">
@@ -533,11 +533,38 @@ nav {
         <div class="carousel-inner">
             <div class="carousel-item active">
                 <div class="carousel-overlay"></div>
-                <img src="images/5.jpg" alt="加载中...">
+                <img src="http://localhost:8080/img/3.jpeg" alt="汉服展示1">
                 <div class="carousel-content">
                     <h2>四罗衣之璀璨今 耳碧瑶之华琚</h2>
                     <h1>汉民族传统服饰</h1>
                     <h2>一 汉服</h2>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-overlay"></div>
+                <img src="http://localhost:8080/img/4.jpg" alt="汉服展示2">
+                <div class="carousel-content">
+                    <h2>衣冠上国</h2>
+                    <h1>礼仪之邦</h1>
+                    <h2>锦绣中华</h2>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-overlay"></div>
+                <img src="http://localhost:8080/img/7.jpg" alt="汉服展示3">
+                <div class="carousel-content">
+                    <h2>华夏衣冠</h2>
+                    <h1>千年传承</h1>
+                    <h2>文化瑰宝</h2>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-overlay"></div>
+                <img src="http://localhost:8080/img/10.jpg" alt="汉服展示4">
+                <div class="carousel-content">
+                    <h2>传统之美</h2>
+                    <h1>时尚魅力</h1>
+                    <h2>当代演绎</h2>
                 </div>
             </div>
         </div>
@@ -547,6 +574,9 @@ nav {
 
         <div class="carousel-indicators">
             <button class="carousel-indicator active" data-index="0"></button>
+            <button class="carousel-indicator" data-index="1"></button>
+            <button class="carousel-indicator" data-index="2"></button>
+            <button class="carousel-indicator" data-index="3"></button>
         </div>
     </section>
 
@@ -562,7 +592,7 @@ nav {
                     <p>全称是"汉民族传统服饰"，又称衣冠、衣裳、汉装，是从黄帝即位到公元17世纪中叶（明末清初），在汉族的主要居住区，以"华夏一汉"文化为背景和主导思想。汉军夏礼仪文化为中心，通过自然演化而形成的具有独特汉民族风貌性格，是中国"衣冠上国"、"礼仪之邦"、"锦绣中华"的体现，承载了汉族的徽章传承与古工艺和美学，传承了30多项中国非物质文化遗产以及受保护的中国工艺美术。</p>
                 </div>
                 <div class="about-image">
-                    <img src="images/1.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    <img src="http://localhost:8080/img/8.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
                 </div>
             </div>
         </div>
@@ -618,130 +648,82 @@ nav {
                 <div class="footer-section">
                     <h3>关注我们</h3>
                     <p>微信公众号：画中仙</p>
-                    <p>微博：@</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2023 汉服文化传承网 - 所有权利保留</p>
+                <p>&copy; 2025 汉服文化传承网 - 所有权利保留</p>
             </div>
         </div>
     </footer>
 
     <script src="js/auth.js"></script>
     <script>
-        // 从后端加载轮播图片（优先），无数据时回退到本地图片
-        async function loadCarouselImages() {
-            const baseApi = 'http://localhost:8080/api/public/photos';
-            try {
-                const res = await fetch(baseApi);
-                if (!res.ok) throw new Error('failed');
-                const json = await res.json();
-                if (!json.success) throw new Error('api error');
-                const items = Array.isArray(json.data) ? json.data : [];
-                if (items.length === 0) {
-                    applyFallbackImages();
-                    return;
-                }
+        // 轮播图功能实现
+        const carousel = document.querySelector('.carousel');
+        const items = carousel.querySelectorAll('.carousel-item');
+        const prevBtn = carousel.querySelector('.prev');
+        const nextBtn = carousel.querySelector('.next');
+        const indicators = carousel.querySelectorAll('.carousel-indicator');
+        let currentIndex = 0;
+        let intervalId;
 
-                const inner = document.querySelector('.carousel-inner');
-                const indicatorsWrap = document.querySelector('.carousel-indicators');
-                inner.innerHTML = '';
-                indicatorsWrap.innerHTML = '';
-
-                items.forEach((item, idx) => {
-                    const slide = document.createElement('div');
-                    slide.className = 'carousel-item' + (idx === 0 ? ' active' : '');
-                    slide.innerHTML = `
-                        <div class="carousel-overlay"></div>
-                        <img src="${baseApi}/${item.id}" alt="${item.title || '图片'}">
-                        <div class="carousel-content">
-                            <h2>${item.title || '汉服之美'}</h2>
-                            <h1>汉民族传统服饰</h1>
-                            <h2>锦绣中华</h2>
-                        </div>
-                    `;
-                    inner.appendChild(slide);
-
-                    const dot = document.createElement('button');
-                    dot.className = 'carousel-indicator' + (idx === 0 ? ' active' : '');
-                    dot.setAttribute('data-index', String(idx));
-                    indicatorsWrap.appendChild(dot);
-                });
-
-                attachCarouselEvents();
-            } catch (e) {
-                applyFallbackImages();
-            }
+        // 切换到指定索引的轮播项
+        function showItem(index) {
+            items.forEach(item => item.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            currentIndex = (index + items.length) % items.length;
+            items[currentIndex].classList.add('active');
+            indicators[currentIndex].classList.add('active');
         }
 
-        function applyFallbackImages() {
-            const fallback = [
-                {src: 'images/5.jpg', title: '汉服之美'},
-                {src: 'images/6.jpeg', title: '衣冠上国'},
-                {src: 'images/3.jpeg', title: '华夏衣冠'},
-                {src: 'images/4.jpg', title: '传统之美'}
-            ];
-            const inner = document.querySelector('.carousel-inner');
-            const indicatorsWrap = document.querySelector('.carousel-indicators');
-            inner.innerHTML = '';
-            indicatorsWrap.innerHTML = '';
-            fallback.forEach((f, idx) => {
-                const slide = document.createElement('div');
-                slide.className = 'carousel-item' + (idx === 0 ? ' active' : '');
-                slide.innerHTML = `
-                    <div class="carousel-overlay"></div>
-                    <img src="${f.src}" alt="${f.title}">
-                    <div class="carousel-content">
-                        <h2>${f.title}</h2>
-                        <h1>汉民族传统服饰</h1>
-                        <h2>锦绣中华</h2>
-                    </div>
-                `;
-                inner.appendChild(slide);
-                const dot = document.createElement('button');
-                dot.className = 'carousel-indicator' + (idx === 0 ? ' active' : '');
-                dot.setAttribute('data-index', String(idx));
-                indicatorsWrap.appendChild(dot);
-            });
-            attachCarouselEvents();
+        // 下一张图片
+        function nextItem() {
+            showItem(currentIndex + 1);
         }
 
-        function attachCarouselEvents() {
-            const carousel = document.querySelector('.carousel');
-            const items = carousel.querySelectorAll('.carousel-item');
-            const prevBtn = carousel.querySelector('.prev');
-            const nextBtn = carousel.querySelector('.next');
-            const indicators = carousel.querySelectorAll('.carousel-indicator');
-            let currentIndex = 0;
-            let intervalId;
+        // 上一张图片
+        function prevItem() {
+            showItem(currentIndex - 1);
+        }
 
-            function showItem(index) {
-                items.forEach(item => item.classList.remove('active'));
-                indicators.forEach(indicator => indicator.classList.remove('active'));
-                currentIndex = (index + items.length) % items.length;
-                items[currentIndex].classList.add('active');
-                indicators[currentIndex].classList.add('active');
-            }
+        // 开始自动播放
+        function startAutoPlay() {
+            intervalId = setInterval(nextItem, 5000);
+        }
 
-            function nextItem() { showItem(currentIndex + 1); }
-            function prevItem() { showItem(currentIndex - 1); }
+        // 停止自动播放
+        function stopAutoPlay() {
+            clearInterval(intervalId);
+        }
 
-            function startAutoPlay() { intervalId = setInterval(nextItem, 5000); }
-            function stopAutoPlay() { clearInterval(intervalId); }
-
-            prevBtn.onclick = () => { prevItem(); stopAutoPlay(); startAutoPlay(); };
-            nextBtn.onclick = () => { nextItem(); stopAutoPlay(); startAutoPlay(); };
-            indicators.forEach((indicator, index) => {
-                indicator.onclick = () => { showItem(index); stopAutoPlay(); startAutoPlay(); };
-            });
-            carousel.addEventListener('mouseenter', stopAutoPlay);
-            carousel.addEventListener('mouseleave', startAutoPlay);
+        // 绑定事件
+        prevBtn.addEventListener('click', () => {
+            prevItem();
+            stopAutoPlay();
             startAutoPlay();
-        }
+        });
 
-        // 先加载图片，再绑定已有交互逻辑
-        document.addEventListener('DOMContentLoaded', loadCarouselImages);
+        nextBtn.addEventListener('click', () => {
+            nextItem();
+            stopAutoPlay();
+            startAutoPlay();
+        });
 
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                showItem(index);
+                stopAutoPlay();
+                startAutoPlay();
+            });
+        });
+
+        // 鼠标悬停时停止自动播放
+        carousel.addEventListener('mouseenter', stopAutoPlay);
+        carousel.addEventListener('mouseleave', startAutoPlay);
+
+        // 开始自动播放
+        startAutoPlay();
     </script>
 </body>
 </html>
