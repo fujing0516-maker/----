@@ -63,6 +63,12 @@ nav {
     margin-right: 12px;
 }
 
+.logo-text {
+    font-weight: 700;
+    font-size: 22px;
+    color: #000;
+}
+
 .logo-img:hover {
     transform: scale(1.05);
 }

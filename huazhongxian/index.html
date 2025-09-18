@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+    <link rel="stylesheet" href="./css/navar.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         * {
@@ -416,33 +416,41 @@ nav {
         }
         
        
-        /* 历史发展部分 */
-        .history-timeline {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            margin-top: 50px;
+        /* 汉服介绍画廊 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 30px;
         }
-        
-        .history-period {
-            width: 18%;
-            background: linear-gradient(to bottom, #8e2c24, #b14c3f);
-            color: #f4e4c0;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-            margin-bottom: 20px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
+        .gallery-item {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            overflow: hidden;
         }
-        
-        .history-period:hover {
-            transform: translateY(-10px);
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            max-height: 290px; /* 再增加一厘米高度 */
+            object-fit: cover; /* 保持比例，裁剪多余部分 */
+            display: block;
+            background: #fff;
         }
-        
-        .history-period h3 {
-            margin-bottom: 15px;
-            font-size: 1.4rem;
+        .gallery-caption {
+            padding: 12px 14px 16px;
+            color: #000000;
+        }
+        .gallery-caption h4 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+            color: #8e2c24;
+        }
+        .gallery-caption p {
+            margin: 0;
+            font-size: 14px;
+            color: #333333;
+            line-height: 1.6;
         }
         
         /* 页脚样式 */
@@ -491,6 +499,18 @@ nav {
             
             .history-period {
                 width: 48%;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
             }
         }
     </style>
@@ -598,36 +618,69 @@ nav {
         </div>
     </section>
 
-    <!-- 历史发展部分 -->
+    <!-- 汉服介绍部分 -->
     <section class="section" style="background-color: #f4e4c0;">
         <div class="container">
-            <h2 class="section-title">历史发展</h2>
-            <h3 class="section-subtitle" style="text-align: center; margin-bottom: 40px; color: #000000;">Historical development</h3>
-            
-            <div class="history-timeline">
-                <div class="history-period">
-                    <h3>秦汉时期</h3>
-                    <p>汉服体系形成时期，曲裾深衣流行</p>
+            <h2 class="section-title">汉服介绍</h2>
+            <h3 class="section-subtitle" style="text-align: center; margin-bottom: 40px; color: #000000;">Hanfu Introduction</h3>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/11.jpg" alt="汉服 11">
+                    <div class="gallery-caption">
+                        <h4>秦汉时期</h4>
+                        <p>交领右衽，宽袖袍服，风格庄重古朴。</p>
+                    </div>
                 </div>
-                <div class="history-period">
-                    <h3>魏晋南北朝时期</h3>
-                    <p>风格飘逸洒脱，受玄学影响</p>
+                <div class="gallery-item">
+                    <img src="images/12.jpg" alt="汉服 12">
+                    <div class="gallery-caption">
+                        <h4>魏晋南北朝</h4>
+                        <p>大袖宽衫，褒衣博带，气质飘逸洒脱。</p>
+                    </div>
                 </div>
-                <div class="history-period">
-                    <h3>隋朝时期</h3>
-                    <p>融合南北风格，简洁大方</p>
+                <div class="gallery-item">
+                    <img src="images/13.jpg" alt="汉服 13">
+                    <div class="gallery-caption">
+                        <h4>隋朝</h4>
+                        <p>高腰襦裙，上衣短小，造型利落清新。</p>
+                    </div>
                 </div>
-                <div class="history-period">
-                    <h3>唐朝时期</h3>
-                    <p>开放包容，色彩华丽，款式多样</p>
+                <div class="gallery-item">
+                    <img src="images/14.jpg" alt="汉服 14">
+                    <div class="gallery-caption">
+                        <h4>唐朝</h4>
+                        <p>广袖丰容，色彩浓丽，尽显华贵雍容。</p>
+                    </div>
                 </div>
-                <div class="history-period">
-                    <h3>宋朝时期</h3>
-                    <p>简约典雅，质朴自然</p>
+                <div class="gallery-item">
+                    <img src="images/15.jpg" alt="汉服 15">
+                    <div class="gallery-caption">
+                        <h4>宋制</h4>
+                        <p>窄袖褙子，款式修长，风格素雅含蓄。</p>
+                    </div>
                 </div>
-            </div>
-            
-            <div style="text-align: center; margin-top: 30px;">
+                <div class="gallery-item">
+                    <img src="images/16.jpg" alt="汉服 16">
+                    <div class="gallery-caption">
+                        <h4>元朝</h4>
+                        <p>窄袖长袍，腰间束带，兼具质朴实用。</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/17.jpg" alt="汉服 17">
+                    <div class="gallery-caption">
+                        <h4>明朝</h4>
+                        <p>立领马面，纹饰精美，仪态端庄大气。</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/18.jpg" alt="汉服 18">
+                    <div class="gallery-caption">
+                        <h4>清朝</h4>
+                        <p>长袍马褂，纹样繁复，色彩鲜明艳丽。</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
